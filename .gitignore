@@ -1,0 +1,32 @@
+# Rahasia & konfigurasi lokal per-environment (JANGAN pernah di-commit!)
+config/local.php
+.env
+*.env
+
+# Folder template Next.js lama & dependencies berat (tidak dipakai di hosting PHP)
+admin/
+node_modules/
+
+# Data JSON live & file upload dinamis (agar tidak menimpa data asli di server hosting)
+data/*.json
+!data/.gitkeep
+uploads/teams/*
+uploads/tournaments/*
+uploads/sponsors/*
+!uploads/teams/.gitkeep
+!uploads/tournaments/.gitkeep
+!uploads/sponsors/.gitkeep
+
+# Aset statis penting tetap di-track:
+# uploads/logo_pbvsi.png
+# uploads/ball.gif
+# uploads/mikasaV200W.gif
+
+# File sementara sistem & IDE
+.DS_Store
+Thumbs.db
+*.log
+*.bak
+*.tmp
+.vscode/
+.idea/

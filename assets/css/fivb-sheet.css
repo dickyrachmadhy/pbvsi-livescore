@@ -1,0 +1,607 @@
+/* =====================================================================
+   Official FIVB / AVC 2013 International Volleyball Scoresheet CSS
+   Shared by panel/escorer.php (bottom tabs) & panel/scoresheet.php (A4 landscape print)
+   ===================================================================== */
+
+.fivb-tbl {
+  border-collapse: collapse;
+  width: 100%;
+  background: #fff;
+  color: #000;
+  font-family: Arial, Helvetica, sans-serif;
+  border: 2px solid #000;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+.fivb-tbl th,
+.fivb-tbl td {
+  border: 1px solid #000;
+  padding: 1px 2px;
+  text-align: center;
+  vertical-align: middle;
+  color: #000;
+}
+.fivb-tbl .left { text-align: left; }
+.fivb-tbl .bold { font-weight: 700; }
+
+.fivb-inner-tbl {
+  border-collapse: collapse;
+  width: 100%;
+  border: none;
+}
+.fivb-inner-tbl th,
+.fivb-inner-tbl td {
+  border: 1px solid #000;
+  padding: 1px 2px;
+  text-align: center;
+  vertical-align: middle;
+}
+.fivb-inner-tbl tr:first-child th,
+.fivb-inner-tbl tr:first-child td { border-top: none; }
+.fivb-inner-tbl tr:last-child th,
+.fivb-inner-tbl tr:last-child td { border-bottom: none; }
+.fivb-inner-tbl tr th:first-child,
+.fivb-inner-tbl tr td:first-child { border-left: none; }
+.fivb-inner-tbl tr th:last-child,
+.fivb-inner-tbl tr td:last-child { border-right: none; }
+
+/* Signature ink blue */
+.fivb-blue {
+  color: #002b8a !important;
+  font-weight: 700;
+}
+
+/* ---------- Character Grid Boxes ---------- */
+.fivb-boxes {
+  display: inline-flex;
+  align-items: center;
+  border: 1.2px solid #000;
+  background: #fff;
+  vertical-align: middle;
+}
+.fivb-chr {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 19px;
+  border-right: 1px solid #777;
+  font-size: 12px;
+  font-weight: 700;
+  color: #002b8a;
+  line-height: 1;
+}
+.fivb-chr:last-child { border-right: none; }
+.fivb-boxes.sm .fivb-chr { width: 11px; height: 14px; font-size: 9px; }
+.fivb-boxes.big .fivb-chr { width: 19px; height: 22px; font-size: 13px; }
+
+/* Circles (A, B, S, R) + SVG Cross (print-safe!) */
+.fivb-circ {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border: 1.4px solid #000;
+  border-radius: 50%;
+  font-size: 13px;
+  font-weight: 700;
+  color: #000;
+  background: #fff;
+  position: relative;
+  vertical-align: middle;
+  flex-shrink: 0;
+}
+.fivb-circ.sm { width: 18px; height: 18px; font-size: 10.5px; }
+.fivb-circ.xs { width: 12px; height: 12px; font-size: 7.5px; border-width: 1px; line-height: 1; }
+.fivb-cross-svg {
+  position: absolute;
+  inset: -1px;
+  width: calc(100% + 2px);
+  height: calc(100% + 2px);
+  pointer-events: none;
+}
+
+/* Checkboxes */
+.fivb-chk {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  height: 16px;
+  border: 1.2px solid #000;
+  margin: 0 3px;
+  vertical-align: middle;
+  background: #fff;
+}
+.fivb-x { color: #002b8a; font-weight: 900; font-size: 14px; line-height: 1; transform: scaleX(0.9); }
+
+/* ---------- 1. TITLE HEADER BOX ---------- */
+.fivb-hdr-grid {
+  display: grid;
+  grid-template-columns: 1fr 220px;
+  gap: 5px;
+  margin-bottom: 3px;
+  align-items: stretch;
+}
+.fivb-logo-box {
+  border: 1.5px solid #000;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px 6px;
+  overflow: hidden;
+}
+.fivb-logo-box img { max-height: 76px; max-width: 100%; object-fit: contain; }
+.fivb-title-tbl { font-size: 11px; }
+.fivb-comp-row { padding: 4px 8px !important; font-size: 13px; }
+.fivb-lbl-b { font-weight: 700; color: #000; }
+.fivb-comp-name { margin-left: 6px; font-size: 14px; text-transform: uppercase; letter-spacing: 0.02em; }
+.fivb-meta-td { padding: 3px 6px !important; vertical-align: middle !important; }
+.fivb-meta-line { display: flex; align-items: center; gap: 10px; flex-wrap: nowrap; font-size: 10.5px; }
+.fivb-ml-grp { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+.fivb-field-box {
+  display: inline-block;
+  border: 1px solid #000;
+  padding: 1px 6px;
+  min-width: 140px;
+  font-size: 11px;
+  background: repeating-linear-gradient(
+    90deg, transparent 0px, transparent 13px,
+    rgba(0, 0, 0, 0.22) 13px, rgba(0, 0, 0, 0.22) 14px
+  ) bottom / 100% 3px no-repeat;
+}
+.fivb-field-box.sm { min-width: 48px; text-align: center; }
+.fivb-dt-td { padding: 2px 6px !important; }
+.fivb-dt-row { display: flex; align-items: flex-start; justify-content: space-around; gap: 10px; font-size: 10.5px; }
+.fivb-dt-inline { display: flex; align-items: center; gap: 4px; }
+.fivb-sub-lbl { display: flex; justify-content: space-around; font-size: 7.5px; font-weight: 700; padding-left: 26px; margin-top: 1px; }
+.fivb-tm-td { padding: 2px 5px !important; }
+.fivb-teams-title { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.fivb-aob { font-size: 7px; font-weight: 700; line-height: 0.95; text-align: center; }
+.fivb-vs-lbl { font-size: 9.5px; line-height: 1.05; text-align: center; }
+.fivb-div-td { padding: 2px 6px !important; font-weight: 700; }
+.fivb-bo-tag {
+  font-size: 9px; font-weight: 800; color: #002b8a;
+  border: 1px solid #002b8a; border-radius: 3px; padding: 0 5px;
+}
+
+/* ---------- 2. UNIFIED SET BOX TABLE (SET 1..5 & Change Side) ---------- */
+.fivb-set-tbl {
+  width: 100%;
+  height: 100%;
+  table-layout: fixed;
+}
+.fivb-set-tbl col.cg-leg-v { width: 15px; }
+.fivb-set-tbl col.cg-leg-lbl { width: 68px; }
+.fivb-set-tbl col.cg-set { width: 20px; }
+.fivb-set-tbl col.cg-chg { width: 15px; }
+.fivb-set-tbl col.cg-pts { width: 64px; }
+.fivb-set-tbl col.cg-pts.narrow { width: 24px; }
+.fivb-set-tbl col.cg-pts.med { width: 48px; }
+
+.es-fivb-frame .fivb-set-tbl col.cg-leg-lbl { width: 88px; }
+.es-fivb-frame .fivb-set-tbl col.cg-pts { width: 88px; }
+.es-fivb-frame .fivb-set-tbl col.cg-pts.narrow { width: 34px; }
+.es-fivb-frame .fivb-set-tbl col.cg-pts.med { width: 68px; }
+
+.fivb-print-page .fivb-set-tbl col.cg-leg-v { width: 12px; }
+.fivb-print-page .fivb-set-tbl col.cg-leg-lbl { width: 50px; }
+.fivb-print-page .fivb-set-tbl col.cg-set { width: 14px; }
+.fivb-print-page .fivb-set-tbl col.cg-chg { width: 12px; }
+.fivb-print-page .fivb-set-tbl col.cg-pts { width: 44px; }
+.fivb-print-page .fivb-set-tbl col.cg-pts.narrow { width: 24px; }
+.fivb-print-page .fivb-set-tbl col.cg-pts.med { width: 38px; }
+.fivb-leg-spacer {
+  width: 82px;
+  border-bottom: 1px solid #000;
+  background: #fff;
+}
+.fivb-leg-v {
+  width: 15px;
+  padding: 0 !important;
+  font-weight: 700;
+  font-size: 7px;
+  background: #fff;
+  vertical-align: middle !important;
+}
+.fivb-leg-v span {
+  display: inline-block;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  white-space: nowrap;
+  line-height: 1.05;
+}
+.fivb-leg-cell {
+  width: 67px;
+  font-size: 7.5px;
+  font-weight: 700;
+  line-height: 1.08;
+  padding: 1px 2px !important;
+  background: #fff;
+}
+.fivb-set-vert {
+  width: 20px;
+  font-size: 12px;
+  font-weight: 900;
+  line-height: 1.2;
+  background: #fff;
+  padding: 2px 0 !important;
+}
+.fivb-change-vert {
+  width: 15px;
+  font-size: 7.5px;
+  font-weight: 900;
+  line-height: 1.02;
+  background: #fff;
+  padding: 1px 0 !important;
+}
+.fivb-set-hdr {
+  padding: 2px 3px !important;
+  background: #fff;
+  height: 28px;
+}
+.fivb-sh-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2px;
+  flex-wrap: nowrap;
+}
+.fivb-time-lbl {
+  font-size: 6px;
+  font-weight: 700;
+  line-height: 0.95;
+  text-align: center;
+  white-space: nowrap;
+}
+.fivb-t-sub { font-size: 5.5px; font-weight: 600; color: #333; }
+.fivb-tbox {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #000;
+  padding: 0 3px;
+  min-width: 34px;
+  height: 17px;
+  font-size: 8.5px;
+  background: #fff;
+}
+.fivb-tname { font-size: 7.5px; font-weight: 800; }
+.fivb-pac-lbl { font-size: 5.8px; font-weight: 800; margin-left: auto; white-space: nowrap; }
+.fivb-pac-box {
+  display: inline-flex; align-items: center; justify-content: center;
+  border: 1px solid #000; min-width: 24px; height: 15px; font-size: 7.5px; background: #fff; padding: 0 2px;
+}
+.fivb-sr { display: inline-flex; flex-direction: column; gap: 1px; align-items: center; }
+
+.fivb-pts-hdr {
+  width: 64px;
+  font-size: 8.5px;
+  font-weight: 800;
+  background: #fff;
+}
+.fivb-pts-hdr.narrow { width: 22px; font-size: 6px; }
+.fivb-pts-hdr.med { width: 48px; font-size: 7.5px; }
+
+.fivb-roman { height: 17px; font-size: 10px; font-weight: 800; background: #fff; }
+.fivb-start-num { height: 24px; font-size: 13px; font-weight: 700; }
+.fivb-sub-num { height: 16px; font-size: 9.5px; font-weight: 700; }
+.fivb-sub-sc { height: 14px; font-size: 8px; font-weight: 600; color: #000; }
+
+.fivb-rnd-cell { position: relative; height: 22px; padding: 0 !important; vertical-align: middle; }
+.fivb-rnd-cell .rn-l { position: absolute; top: 1px; left: 2px; font-size: 6px; font-weight: 700; color: #000; line-height: 1; }
+.fivb-rnd-cell .rn-r { position: absolute; top: 1px; right: 2px; font-size: 6px; font-weight: 700; color: #000; line-height: 1; }
+.fivb-rnd-val { font-size: 10px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; line-height: 1; }
+.fivb-rnd-val.circled { width: 17px; height: 17px; border: 1.4px solid #002b8a; border-radius: 50%; }
+
+/* Full-height Points + Timeouts flex column inside rowspan td */
+.fivb-pts-td {
+  padding: 0 !important;
+  vertical-align: top !important;
+  height: 100%;
+}
+.fivb-pts-flex {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  width: 100%;
+}
+.fivb-pts4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  width: 100%;
+  flex: 1 1 auto;
+}
+.fivb-pts3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  width: 100%;
+  flex: 1 1 auto;
+}
+.fivb-pts1 {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  flex: 1 1 auto;
+}
+.fivb-ptcol {
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid #000;
+}
+.fivb-ptcol:last-child { border-right: none; }
+.fivb-pt {
+  flex: 1 1 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 6.8px;
+  font-weight: 700;
+  line-height: 1;
+  position: relative;
+  color: #000;
+  min-height: 8.5px;
+}
+.fivb-pt span { position: relative; z-index: 1; }
+.fivb-pt.slash span { color: #002b8a; }
+.fivb-slash-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  pointer-events: none;
+}
+.fivb-pt.void span { color: #94a3b8; }
+
+.fivb-to-wrap {
+  flex: 0 0 auto;
+  border-top: 1px solid #000;
+  width: 100%;
+}
+.fivb-to-hdr {
+  font-size: 8.5px;
+  font-weight: 900;
+  text-align: center;
+  border-bottom: 1px solid #000;
+  padding: 1px 0;
+}
+.fivb-to-row {
+  font-size: 7.5px;
+  font-weight: 700;
+  text-align: center;
+  border-bottom: 1px solid #000;
+  min-height: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.fivb-to-row:last-child { border-bottom: none; }
+
+/* ---------- 3. RESULTS BOX ---------- */
+.fivb-box-hdr { font-size: 13px; font-weight: 900; letter-spacing: 0.04em; padding: 3px 4px !important; background: #fff; }
+.fivb-res-sub th { font-size: 8px; font-weight: 700; line-height: 1.05; padding: 2px 2px !important; background: #fff; }
+.fivb-res-sub th small { font-size: 6px; font-weight: 600; }
+.fivb-res-team-lbl { font-size: 7.5px; font-weight: 800; }
+.fivb-res-dur { font-size: 7px; }
+.fivb-res-time { font-size: 6.8px; line-height: 1.25; }
+.fivb-winner-lbl { font-size: 11px; }
+.fivb-winner-sc { font-size: 11.5px; }
+.fivb-results-tbl { font-size: 10px; height: 100%; }
+.fivb-results-tbl td { height: 20px; }
+
+/* ---------- 4. SANCTIONS BOX ---------- */
+.fivb-sanc-tbl { font-size: 9.5px; height: 100%; }
+.fivb-sanc-tbl td { height: 18px; }
+.fivb-imp-th { font-size: 6.8px; padding: 2px !important; }
+.fivb-sanc-legend { font-size: 6.2px; line-height: 1.2; padding: 2px 3px !important; }
+
+/* ---------- 5. REMARKS BOX ---------- */
+.fivb-remarks-box {
+  border: 2px solid #000;
+  background: #fff;
+  position: relative;
+  min-height: 168px;
+}
+.fivb-remarks-hdr {
+  position: absolute;
+  top: 0; left: 0;
+  border-right: 2px solid #000;
+  border-bottom: 2px solid #000;
+  padding: 4px 18px;
+  font-size: 14px;
+  font-weight: 800;
+  background: #fff;
+  z-index: 2;
+}
+.fivb-remarks-input {
+  width: 100%;
+  min-height: 168px;
+  border: none;
+  outline: none;
+  resize: vertical;
+  padding: 40px 10px 6px;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 12px;
+  line-height: 24px;
+  color: #002b8a;
+  font-weight: 700;
+  background: repeating-linear-gradient(180deg, transparent 0px, transparent 23px, #333 23px, #333 24px);
+}
+.fivb-remarks-box.print { min-height: 46px; flex: 1 0 auto; }
+.fivb-remarks-box.print .fivb-remarks-hdr { padding: 2px 10px; font-size: 9px; border-right-width: 1.5px; border-bottom-width: 1.5px; }
+.fivb-remarks-lines {
+  min-height: 46px;
+  padding: 15px 6px 2px;
+  font-size: 8px;
+  line-height: 12px;
+  white-space: pre-wrap;
+  background: repeating-linear-gradient(180deg, transparent 0px, transparent 11px, #444 11px, #444 12px);
+}
+
+/* ---------- 6. APPROVAL BOX ---------- */
+.fivb-app-tbl { font-size: 9.5px; }
+.fivb-app-tbl td { height: 21px; padding: 1px 4px; }
+.fivb-sig-img { max-height: 19px; max-width: 105px; display: block; margin: 0 auto; object-fit: contain; }
+
+/* ---------- 7. PRINT ROSTER BOX ---------- */
+.fivb-print-roster { font-size: 6.5px; height: 100%; }
+.fivb-print-roster td { height: 9.8px; padding: 0 2px; line-height: 1.05; }
+.fivb-pr-hdr { padding: 2px !important; }
+.fivb-rn { width: 15px; }
+.fivb-rname { font-size: 6.2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 112px; }
+.fivb-pr-sec { background: #f3f4f6 !important; font-size: 6.2px; padding: 1px !important; font-weight: 800; }
+.fivb-off-a, .fivb-off-b { width: 44%; font-size: 6px; padding: 0 2px !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fivb-off-c { width: 12%; font-size: 6px; background: #f9fafb !important; padding: 0 !important; font-weight: 800; }
+.fivb-pr-sig { height: 15px !important; font-size: 6px; vertical-align: top !important; padding: 1px 3px !important; }
+
+/* ---------- Live Tab Framing (inside panel/escorer.php) ---------- */
+.es-fivb-frame { max-width: 100%; overflow-x: auto; }
+.es-fivb-center { max-width: 480px; margin: 0 auto; }
+.es-fivb-center.wide { max-width: 680px; }
+
+.es-fivb-frame .fivb-leg-spacer { width: 104px; }
+.es-fivb-frame .fivb-leg-cell { width: 86px; font-size: 8.5px; }
+.es-fivb-frame .fivb-set-hdr { height: 32px; }
+.es-fivb-frame .fivb-roman { height: 22px; font-size: 11px; }
+.es-fivb-frame .fivb-start-num { height: 30px; font-size: 16px; }
+.es-fivb-frame .fivb-sub-num { height: 20px; font-size: 11px; }
+.es-fivb-frame .fivb-sub-sc { height: 18px; font-size: 9.5px; }
+.es-fivb-frame .fivb-rnd-cell { height: 28px; }
+.es-fivb-frame .fivb-pts-hdr { width: 86px; font-size: 9.5px; }
+.es-fivb-frame .fivb-pts-hdr.narrow { width: 32px; font-size: 7.5px; }
+.es-fivb-frame .fivb-pts-hdr.med { width: 66px; font-size: 9px; }
+.es-fivb-frame .fivb-pt { font-size: 8.2px; min-height: 11px; }
+.es-fivb-frame .fivb-to-row { min-height: 20px; font-size: 9.5px; }
+
+/* ---------- A4 LANDSCAPE PRINT SHEET (panel/scoresheet.php) ---------- */
+.fivb-print-page {
+  width: 287mm;
+  margin: 0 auto;
+  background: #fff;
+  padding: 2mm;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.18);
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+.fivb-print-page .fivb-hdr-grid { grid-template-columns: 1fr 185px; gap: 3px; margin-bottom: 1.5px; }
+.fivb-print-page .fivb-logo-box img { max-height: 48px; }
+.fivb-print-page .fivb-comp-row { padding: 1px 6px !important; font-size: 9.5px; }
+.fivb-print-page .fivb-comp-name { font-size: 10px; }
+.fivb-print-page .fivb-title-tbl { font-size: 8px; }
+.fivb-print-page .fivb-meta-line { font-size: 7.5px; gap: 6px; }
+.fivb-print-page .fivb-field-box { min-width: 90px; font-size: 7.5px; padding: 0 4px; }
+.fivb-print-page .fivb-field-box.sm { min-width: 30px; }
+.fivb-print-page .fivb-chr { width: 11px; height: 13px; font-size: 8.5px; }
+.fivb-print-page .fivb-boxes.big .fivb-chr { width: 14px; height: 15px; font-size: 9.5px; }
+.fivb-print-page .fivb-boxes.sm .fivb-chr { width: 8.5px; height: 11px; font-size: 7px; }
+.fivb-print-page .fivb-circ { width: 16px; height: 16px; font-size: 9.5px; }
+.fivb-print-page .fivb-circ.sm { width: 13px; height: 13px; font-size: 8px; }
+.fivb-print-page .fivb-circ.xs { width: 9.5px; height: 9.5px; font-size: 6px; }
+.fivb-print-page .fivb-chk { width: 10px; height: 11px; }
+.fivb-print-page .fivb-x { font-size: 10px; }
+
+.fivb-print-row2 {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 2.5px;
+  margin-bottom: 2px;
+  align-items: stretch;
+}
+.fivb-print-row3 {
+  display: grid;
+  grid-template-columns: 1.24fr 0.62fr 0.90fr;
+  gap: 2.5px;
+  margin-bottom: 2px;
+  align-items: stretch;
+}
+.fivb-print-bot {
+  display: grid;
+  grid-template-columns: 0.78fr 1.58fr 0.90fr;
+  gap: 2.5px;
+  align-items: stretch;
+}
+.fivb-mid-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5px;
+  height: 100%;
+}
+
+/* Compact print sizing so ALL BO5 rows + header + footer fit 1 single A4 landscape page */
+.fivb-print-page .fivb-leg-spacer { width: 64px; }
+.fivb-print-page .fivb-leg-v { width: 12px; font-size: 5.5px; }
+.fivb-print-page .fivb-leg-cell { width: 52px; font-size: 5.7px; }
+.fivb-print-page .fivb-set-vert { width: 14px; font-size: 9px; line-height: 1.05; }
+.fivb-print-page .fivb-change-vert { width: 12px; font-size: 6px; line-height: 1.0; }
+.fivb-print-page .fivb-set-hdr { height: 19px; padding: 1px 2px !important; }
+.fivb-print-page .fivb-tbox { min-width: 26px; height: 12px; font-size: 6.5px; padding: 0 2px; }
+.fivb-print-page .fivb-tname { font-size: 6px; }
+.fivb-print-page .fivb-pts-hdr { width: 42px; font-size: 6.5px; }
+.fivb-print-page .fivb-pts-hdr.narrow { width: 24px; font-size: 5px; padding: 1px 0 !important; }
+.fivb-print-page .fivb-pts-hdr.med { width: 38px; font-size: 6px; }
+.fivb-print-page .fivb-roman { height: 10px; font-size: 6.8px; }
+.fivb-print-page .fivb-start-num { height: 13px; font-size: 8.8px; }
+.fivb-print-page .fivb-sub-num { height: 9.5px; font-size: 6.2px; }
+.fivb-print-page .fivb-sub-sc { height: 8.5px; font-size: 5.5px; }
+.fivb-print-page .fivb-rnd-cell { height: 12px; }
+.fivb-print-page .fivb-rnd-cell .rn-l,
+.fivb-print-page .fivb-rnd-cell .rn-r { font-size: 4.3px; top: 0; }
+.fivb-print-page .fivb-rnd-val { font-size: 6.6px; }
+.fivb-print-page .fivb-rnd-val.circled { width: 10.5px; height: 10.5px; }
+.fivb-print-page .fivb-pt { font-size: 5px; min-height: 5.5px; }
+.fivb-print-page .fivb-to-hdr { font-size: 6px; padding: 0; }
+.fivb-print-page .fivb-to-row { min-height: 10px; font-size: 5.8px; }
+
+/* Stretch deciding set row internal cells cleanly to match Roster box height (ZERO empty gap!) */
+.fivb-print-row3 .fivb-set-tbl.is-deciding .fivb-r-ord { height: 11px; }
+.fivb-print-row3 .fivb-set-tbl.is-deciding .fivb-r-start { height: 19px; }
+.fivb-print-row3 .fivb-set-tbl.is-deciding .fivb-r-sub { height: 14px; }
+.fivb-print-row3 .fivb-set-tbl.is-deciding .fivb-r-subsc { height: 13px; }
+.fivb-print-row3 .fivb-set-tbl.is-deciding .fivb-r-rnd { height: 22px; }
+.fivb-print-row3 .fivb-set-tbl.is-deciding .fivb-to-row { min-height: 14px; }
+.fivb-print-page .fivb-print-roster td { height: 8.8px; line-height: 1; }
+.fivb-print-page .fivb-pr-sig { height: 12px !important; }
+
+/* BO3 layout gives even more comfortable room for Sets 1–3 */
+.fivb-print-page.is-bo3 .fivb-print-row2 .fivb-start-num { height: 20px; font-size: 11px; }
+.fivb-print-page.is-bo3 .fivb-print-row2 .fivb-rnd-cell { height: 18px; }
+
+.fivb-print-page .fivb-box-hdr { font-size: 8.5px; padding: 1px 3px !important; }
+.fivb-print-page .fivb-res-sub th { font-size: 5.6px; padding: 1px !important; }
+.fivb-print-page .fivb-results-tbl { font-size: 7px; }
+.fivb-print-page .fivb-results-tbl td { height: 11.5px; }
+.fivb-print-page .fivb-sanc-tbl { font-size: 6.5px; }
+.fivb-print-page .fivb-sanc-tbl td { height: 9.8px; }
+.fivb-print-page .fivb-app-tbl { font-size: 6.5px; }
+.fivb-print-page .fivb-app-tbl td { height: 10.5px; padding: 0 3px; }
+.fivb-print-page .fivb-remarks-box.print { min-height: 36px; }
+.fivb-print-page .fivb-remarks-lines { min-height: 36px; padding: 13px 6px 2px; line-height: 10px; background: repeating-linear-gradient(180deg, transparent 0px, transparent 9px, #444 9px, #444 10px); }
+.fivb-print-page .fivb-sig-img { max-height: 11px; }
+
+.fivb-print-footer {
+  display: flex;
+  justify-content: space-between;
+  font-size: 6.8px;
+  font-weight: 700;
+  color: #000;
+  margin-top: 2px;
+  padding: 0 2px;
+}
+
+@media print {
+  @page { size: A4 landscape; margin: 3.5mm; }
+  html, body { background: #fff !important; margin: 0 !important; padding: 0 !important; }
+  .toolbar, .no-print { display: none !important; }
+  .fivb-print-page {
+    width: 100% !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    zoom: 0.84;
+  }
+  .fivb-print-page.is-bo3 {
+    zoom: 0.97;
+  }
+}

@@ -1,0 +1,13 @@
+<?php
+/**
+ * Salin file ini menjadi `config/local.php` di server hosting (JANGAN di-commit ke Git!).
+ * File `config/local.php` sudah masuk `.gitignore` agar password database tetap aman.
+ */
+return [
+    'DB_HOST'    => 'localhost',
+    'DB_PORT'    => '3306',
+    'DB_NAME'    => 'ISI_NAMA_DATABASE',
+    'DB_USER'    => 'ISI_USER_DATABASE',
+    'DB_PASS'    => 'ISI_PASSWORD_DATABASE',
+    'DB_CHARSET' => 'utf8mb4',
+];

@@ -1,0 +1,6 @@
+---
+deployment:
+  tasks:
+    - export DEPLOYPATH=/home/uyydeviv/public_html/
+    - /bin/mkdir -p $DEPLOYPATH/config $DEPLOYPATH/data $DEPLOYPATH/uploads/teams $DEPLOYPATH/uploads/tournaments $DEPLOYPATH/uploads/sponsors
+    - /usr/bin/rsync -av --exclude='.git' --exclude='.cpanel.yml' --exclude='.gitignore' --exclude='config/local.php' --exclude='data/*.json' --exclude='uploads/teams/*' --exclude='uploads/tournaments/*' --exclude='uploads/sponsors/*' --exclude='admin/' ./ $DEPLOYPATH
